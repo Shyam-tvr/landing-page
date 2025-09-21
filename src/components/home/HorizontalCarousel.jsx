@@ -4,7 +4,6 @@ export default function HorizontalCarousel({ items, autoRotateInterval = 1500 })
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  // in JS just use null, no type
   const startX = useRef(null);
 
   const total = items.length;
@@ -41,11 +40,9 @@ export default function HorizontalCarousel({ items, autoRotateInterval = 1500 })
     const diff = startX.current - endX;
 
     if (Math.abs(diff) > 50) {
-      // swipe left
       if (diff > 0) {
         setCurrentIndex((prev) => (prev + 1) % total);
       } else {
-        // swipe right
         setCurrentIndex((prev) => (prev - 1 + total) % total);
       }
     }
@@ -76,47 +73,64 @@ export default function HorizontalCarousel({ items, autoRotateInterval = 1500 })
   };
 
   return (
-    <div
-      className="relative w-full h-[20rem] mx-auto overflow-hidden flex items-center justify-center"
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      onMouseDown={handleMouseDown}
-      onMouseUp={handleMouseUp}
-    >
-      {/* Previous Item */}
+    <div className="w-full">
+      {/* Carousel */}
       <div
-        className="absolute left-6 top-1/2 -translate-y-1/2 w-1/4 h-[10rem] transition-all duration-700 ease-in-out transform cursor-pointer scale-90 opacity-40 hover:scale-95 hover:opacity-60"
-        onClick={() => setCurrentIndex(prevIndex)}
+        className="relative w-full h-[20rem] mx-auto overflow-hidden flex items-center justify-center"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+        onMouseDown={handleMouseDown}
+        onMouseUp={handleMouseUp}
       >
-        <img
-          src={items[prevIndex].src}
-          alt={items[prevIndex].alt}
-          className="w-full h-full object-cover rounded-lg shadow-md"
-        />
-        <div className="absolute inset-0 bg-black/30 rounded-lg" />
+        {/* Previous Item */}
+        <div
+          className="absolute left-6 top-1/2 -translate-y-1/2 w-1/4 h-[10rem] transition-all duration-700 ease-in-out transform cursor-pointer scale-90 opacity-40 hover:scale-95 hover:opacity-60"
+          onClick={() => setCurrentIndex(prevIndex)}
+        >
+          <img
+            src={items[prevIndex].src}
+            alt={items[prevIndex].alt}
+            className="w-full h-full object-cover rounded-lg shadow-md"
+          />
+          <div className="absolute inset-0 bg-black/30 rounded-lg" />
+        </div>
+
+        {/* Current Item */}
+        <div className="relative w-1/2 h-[14rem] z-10 transition-all duration-700 ease-in-out transform cursor-pointer scale-105">
+          <img
+            src={items[currentIndex].src}
+            alt={items[currentIndex].alt}
+            className="w-full h-full object-cover rounded-lg shadow-xl ring-2 ring-primary/30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent rounded-lg" />
+        </div>
+
+        {/* Next Item */}
+        <div
+          className="absolute right-6 top-1/2 -translate-y-1/2 w-1/4 h-[10rem] transition-all duration-700 ease-in-out transform cursor-pointer scale-90 opacity-40 hover:scale-95 hover:opacity-60"
+          onClick={() => setCurrentIndex(nextIndex)}
+        >
+          <img
+            src={items[nextIndex].src}
+            alt={items[nextIndex].alt}
+            className="w-full h-full object-cover rounded-lg shadow-md"
+          />
+          <div className="absolute inset-0 bg-black/30 rounded-lg" />
+        </div>
       </div>
 
-      {/* Current Item */}
-      <div className="relative w-1/2 h-[14rem] z-10 transition-all duration-700 ease-in-out transform cursor-pointer scale-105">
-        <img
-          src={items[currentIndex].src}
-          alt={items[currentIndex].alt}
-          className="w-full h-full object-cover rounded-lg shadow-xl ring-2 ring-primary/30"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent rounded-lg" />
-      </div>
-
-      {/* Next Item */}
-      <div
-        className="absolute right-6 top-1/2 -translate-y-1/2 w-1/4 h-[10rem] transition-all duration-700 ease-in-out transform cursor-pointer scale-90 opacity-40 hover:scale-95 hover:opacity-60"
-        onClick={() => setCurrentIndex(nextIndex)}
-      >
-        <img
-          src={items[nextIndex].src}
-          alt={items[nextIndex].alt}
-          className="w-full h-full object-cover rounded-lg shadow-md"
-        />
-        <div className="absolute inset-0 bg-black/30 rounded-lg" />
+      {/* Navigation Dots */}
+      <div className="flex justify-center mt-4 space-x-2">
+        {items.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrentIndex(index)}
+            className={`w-2 h-2 rounded-full transition-colors duration-300 ${
+              currentIndex === index ? "bg-gray-200" : "bg-gray-200/50"
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
       </div>
     </div>
   );
