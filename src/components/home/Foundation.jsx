@@ -3,6 +3,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import VerticalCarousel from "./VerticalCarousel";
+import HorizontalCarousel from "./HorizontalCarousel";
 
 const foundations = [
   {
@@ -12,17 +13,17 @@ const foundations = [
   },
   {
     id: "2",
-    src: "/home/foundations/foundation1.png",
+    src: "/home/award1.png",
     alt: "Nagarcoil-city",
   },
   {
     id: "3",
-    src: "/home/foundations/foundation1.png",
+    src: "/home/award2.png",
     alt: "Nagarcoil-city",
   },
   {
     id: "4",
-    src: "/home/foundations/foundation1.png",
+    src: "/home/award3.png",
     alt: "Nagarcoil-city",
   },
   {
@@ -38,8 +39,11 @@ function Foundation() {
     <section className="my-12">
       <div className="container mx-auto">
         <div className="px-8 flex flex-col-reverse lg:flex-row">
-          <div className="w-full h-auto flex lg:w-1/2 lg:flex-col">
+          <div className="w-1/2 h-auto hidden lg:block">
             <VerticalCarousel items={foundations} />
+          </div>
+          <div className="w-full h-auto flex lg:hidden">
+            <HorizontalCarousel items={foundations} />
           </div>
           <div className="w-full lg:w-1/2 p-8 h-fit">
             <div className="w-full h-48 relative">
